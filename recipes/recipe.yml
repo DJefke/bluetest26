@@ -1,7 +1,7 @@
 ---
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
 # image will be published to ghcr.io/<user>/<name>
-name: template
+name: custom-bluefin-cfgmgmtcamp2026
 # description will be included in the image's metadata
 description: This is my personal OS image.
 
@@ -12,6 +12,8 @@ image-version: 42 # latest is also supported if you want new updates ASAP
 # module configuration, executed in order
 # you can include multiple instances of the same module
 modules:
+  - from-file: features/wireshark.yml
+
   - type: files
     files:
       - source: system
@@ -25,6 +27,9 @@ modules:
       packages:
         - micro
         - starship
+        - gopass     # We'll need this for lab 4
+        - age        # We'll need this for lab 4
+        - chezmoi    # We'll need this for lab 5
     remove:
       packages:
         # example: removing firefox (in favor of the flatpak)
